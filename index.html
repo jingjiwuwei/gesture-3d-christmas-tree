@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="手势交互3D圣诞树 - 支持摄像头手势控制的炫酷圣诞树网页应用">
+    <title>手势交互 3D 圣诞树 | Gesture-Controlled Christmas Tree</title>
+    <link rel="stylesheet" href="style. css">
+</head>
+<body>
+    <div id="container">
+        <!-- 视频元素用于摄像头 -->
+        <video id="video" autoplay playsinline muted></video>
+        
+        <!-- Canvas 用于手势检测可视化 -->
+        <canvas id="gestureCanvas"></canvas>
+        
+        <!-- Three.js 渲染容器 -->
+        <div id="threejs-container"></div>
+        
+        <!-- 图片展示弹窗 -->
+        <div id="imageModal" class="modal">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="" alt="圣诞树图片">
+        </div>
+        
+        <!-- 加载提示 -->
+        <div id="loading">
+            <div class="loader"></div>
+            <p>正在加载手势识别模型...</p>
+            <p class="loading-hint">请允许浏览器访问摄像头权限</p>
+        </div>
+        
+        <!-- 手势提示 -->
+        <div id="gesture-hint">
+            <h3>🎄 手势操作提示</h3>
+            <ul>
+                <li>🤲 双手张开/合拢：缩放圣诞树</li>
+                <li>👋 单手移动：旋转圣诞树</li>
+                <li>👆 食指拇指捏合：点击图片</li>
+                <li>⌨️ 方向键：旋转 (调试)</li>
+                <li>⌨️ +/- 键：缩放 (调试)</li>
+            </ul>
+        </div>
+
+        <!-- 错误提示 -->
+        <div id="error-message" style="display: none;">
+            <h3>⚠️ 错误</h3>
+            <p id="error-text"></p>
+        </div>
+    </div>
+
+    <!-- 引入库 - 使用 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    
+    <!-- 主程序 -->
+    <script src="christmasTree.js"></script>
+    <script src="gestureDetection.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
