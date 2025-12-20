@@ -238,12 +238,12 @@ class ChristmasTree {
     
     async loadImages() {
         // 尝试加载本地图片，如果不存在则使用占位图
-        // 本地图片应该放在 images/ 目录下，命名为 photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+        // 本地图片应该放在 images/ 目录下，命名为 photo1.svg, photo2.svg, photo3.svg, photo4.svg
         const localImages = [
-            { url: 'images/photo1.jpg', position: { x: 0, y: 30, z: 30 } },
-            { url: 'images/photo2.jpg', position: { x: 25, y: 0, z: 25 } },
-            { url: 'images/photo3.jpg', position: { x: -25, y: -30, z: 20 } },
-            { url: 'images/photo4.jpg', position: { x: 30, y: 15, z: -20 } }
+            { url: 'images/photo1.svg', position: { x: 0, y: 30, z: 30 } },
+            { url: 'images/photo2.svg', position: { x: 25, y: 0, z: 25 } },
+            { url: 'images/photo3.svg', position: { x: -25, y: -30, z: 20 } },
+            { url: 'images/photo4.svg', position: { x: 30, y: 15, z: -20 } }
         ];
         
         // 占位图作为备用

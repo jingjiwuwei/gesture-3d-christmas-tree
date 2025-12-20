@@ -2,7 +2,7 @@
 class GestureDetection {
     constructor(videoElement, canvasElement) {
         this.video = videoElement;
-        this. canvas = canvasElement;
+        this.canvas = canvasElement;
         this.ctx = this.canvas.getContext('2d');
         
         this.hands = null;
@@ -61,8 +61,9 @@ class GestureDetection {
             return new Promise((resolve, reject) => {
                 this.video.onloadedmetadata = () => {
                     this.video.play();
-                    this. canvas.width = this.video.videoWidth;
-                    this.canvas.height = this.video.videoHeight;
+                    // 设置画布为全屏大小以覆盖整个圣诞树
+                    this.canvas.width = window.innerWidth;
+                    this.canvas.height = window.innerHeight;
                     
                     this.camera = new Camera(this.video, {
                         onFrame: async () => {
@@ -97,13 +98,24 @@ class GestureDetection {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         
         if (results.multiHandLandmarks && results.multiHandLandmarks. length > 0) {
-            // 绘制手部骨架
+            // MediaPipe返回归一化坐标(0-1)，需要转换为画布像素坐标
+            const scaleX = this.canvas.width;
+            const scaleY = this.canvas.height;
+            
+            // 绘制手部骨架 - 需要缩放坐标
             for (const landmarks of results.multiHandLandmarks) {
-                drawConnectors(this.ctx, landmarks, HAND_CONNECTIONS, {
+                // 将归一化坐标(0-1)缩放到全屏画布像素坐标
+                const scaledLandmarks = landmarks.map(landmark => ({
+                    x: landmark.x * scaleX,
+                    y: landmark.y * scaleY,
+                    z: landmark.z
+                }));
+                
+                drawConnectors(this.ctx, scaledLandmarks, HAND_CONNECTIONS, {
                     color: '#00FF00',
                     lineWidth: 2
                 });
-                drawLandmarks(this.ctx, landmarks, {
+                drawLandmarks(this.ctx, scaledLandmarks, {
                     color: '#FF0000',
                     lineWidth: 1,
                     radius: 3

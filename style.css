@@ -29,17 +29,19 @@ body {
     z-index: 10;
     transform: scaleX(-1); /* 镜像翻转 */
     box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    display: none; /* 隐藏摄像头画面 */
 }
 
 /* 手势检测画布 */
 #gestureCanvas {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    width: 200px;
-    height: 150px;
-    z-index: 11;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
     pointer-events: none;
+    transform: scaleX(-1); /* 镜像翻转，与摄像头一致 */
 }
 
 /* Three.js 容器 */
@@ -189,13 +191,6 @@ body {
 
 /* 响应式设计 */
 @media (max-width: 768px) {
-    #video, #gestureCanvas {
-        width: 120px;
-        height: 90px;
-        top: 5px;
-        right: 5px;
-    }
-    
     #gesture-hint {
         font-size: 12px;
         padding: 15px;
