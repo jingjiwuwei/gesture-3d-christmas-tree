@@ -93,19 +93,16 @@ gesture-3d-christmas-tree/
 
 ## 🖼️ 自定义图片
 
-将你的图片放在 `images/` 文件夹中，然后修改 `christmasTree.js` 中的 `loadImages()` 方法：
+将你的图片放在 `images/` 文件夹中，命名为 `photo1.jpg`, `photo2.jpg`, `photo3.jpg`, `photo4.jpg`。
 
-```javascript
-async loadImages() {
-    this.imageData = [
-        { url: 'images/photo1.jpg', position: { x: 0, y: 30, z: 30 } },
-        { url: 'images/photo2.jpg', position: { x: 25, y:  0, z: 25 } },
-        { url: 'images/photo3.jpg', position: { x: -25, y: -30, z: 20 } },
-        // 添加更多图片...
-    ];
-    // ... 
-}
-```
+应用会自动检测并加载这些本地图片。如果本地图片不存在，会自动使用在线占位图。
+
+支持的图片格式：`.jpg`, `.jpeg`, `.png`
+
+**图片要求：**
+- 推荐尺寸：400x400 像素或更大
+- 推荐使用正方形图片以获得最佳显示效果
+- 文件命名必须为：`photo1.jpg`, `photo2.jpg`, `photo3.jpg`, `photo4.jpg`
 
 ## 🔧 浏览器兼容性
 
