@@ -75,7 +75,18 @@ class ChristmasTree {
         
         // 圣诞树参数
         const particleCount = 5000;
-        const colors = [0x00ff00, 0x228B22, 0xff0000, 0xffd700, 0xffffff, 0x00ffff];
+        const colors = [
+            0x228B22,  // 深绿色（减少使用）
+            0x1B5E20,  // 森林绿
+            0xFF0000,  // 大红色
+            0xDC143C,  // 深红色
+            0xFFD700,  // 金色
+            0xFFA500,  // 橙金色
+            0xFF8C00,  // 深橙金
+            0xFFFFFF,  // 白色
+            0xC0C0C0   // 银色
+        ];
+        const whiteColorIndex = colors.indexOf(0xFFFFFF);
         
         // 创建粒子材质
         const geometry = new THREE.BufferGeometry();
@@ -97,12 +108,29 @@ class ChristmasTree {
             
             positions.push(x, y, z);
             
-            // 随机颜色，底部更多绿色，顶部更多彩色
+            // 随机颜色，底部更多深色，中部更多红金色，顶部更多金色
             let colorIndex;
-            if (t < 0.7) {
-                colorIndex = Math.random() < 0.8 ? 0 : Math.floor(Math.random() * colors.length);
+            if (t < 0.3) {
+                // 底部：30% 绿色，70% 其他颜色
+                colorIndex = Math.random() < 0.3 ? (Math.random() < 0.5 ? 0 : 1) : Math.floor(Math.random() * colors.length);
+            } else if (t < 0.7) {
+                // 中部：减少绿色，增加红色和金色
+                const rand = Math.random();
+                if (rand < 0.4) {
+                    colorIndex = Math.floor(Math.random() * 2) + 2; // 红色系
+                } else if (rand < 0.8) {
+                    colorIndex = Math.floor(Math.random() * 3) + 4; // 金色系
+                } else {
+                    colorIndex = Math.floor(Math.random() * colors.length);
+                }
             } else {
-                colorIndex = Math.floor(Math.random() * colors.length);
+                // 顶部：更多金色和白色
+                const rand = Math.random();
+                if (rand < 0.6) {
+                    colorIndex = Math.floor(Math.random() * 3) + 4; // 金色系
+                } else {
+                    colorIndex = whiteColorIndex; // 白色
+                }
             }
             
             const color = new THREE.Color(colors[colorIndex]);
@@ -134,14 +162,17 @@ class ChristmasTree {
         // 添加树干
         this.createTrunk();
         
+        // 添加装饰球
+        this.createBaubles();
+        
         this.scene.add(this.particleGroup);
     }
     
     createStar() {
         const starGeometry = new THREE.SphereGeometry(5, 16, 16);
         const starMaterial = new THREE.MeshBasicMaterial({ 
-            color: 0xffff00,
-            emissive: 0xffff00,
+            color: 0xFFD700,  // 改为金色
+            emissive: 0xFFD700,  // 改为金色
             emissiveIntensity: 1
         });
         this.star = new THREE.Mesh(starGeometry, starMaterial);
@@ -150,7 +181,7 @@ class ChristmasTree {
         // 添加星星光晕
         const glowGeometry = new THREE.SphereGeometry(8, 16, 16);
         const glowMaterial = new THREE.MeshBasicMaterial({
-            color: 0xffff00,
+            color: 0xFFA500,  // 橙金色光晕
             transparent: true,
             opacity: 0.3
         });
@@ -169,6 +200,40 @@ class ChristmasTree {
         const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
         trunk.position.y = -85;
         this.particleGroup.add(trunk);
+    }
+    
+    createBaubles() {
+        const baubleCount = 20;
+        const baubleColors = [0xFF0000, 0xFFD700, 0xDC143C, 0xFFA500, 0xC0C0C0];
+        
+        for (let i = 0; i < baubleCount; i++) {
+            const t = 0.2 + Math.random() * 0.6; // 分布在树的中间部分
+            const y = t * 150 - 75;
+            const radius = (1 - t) * 60 * 0.7; // 稍微靠近树的边缘
+            
+            const angle = Math.random() * Math.PI * 2;
+            const r = radius * (0.6 + Math.random() * 0.4);
+            
+            const x = Math.cos(angle) * r;
+            const z = Math.sin(angle) * r;
+            
+            const baubleGeometry = new THREE.SphereGeometry(2 + Math.random() * 2, 16, 16);
+            const baubleColor = baubleColors[Math.floor(Math.random() * baubleColors.length)];
+            const baubleMaterial = new THREE.MeshPhongMaterial({
+                color: baubleColor,
+                emissive: baubleColor,
+                emissiveIntensity: 0.3,
+                shininess: 100,
+                reflectivity: 0.8
+            });
+            
+            const bauble = new THREE.Mesh(baubleGeometry, baubleMaterial);
+            bauble.position.set(x, y, z);
+            this.particleGroup.add(bauble);
+            
+            if (!this.baubles) this.baubles = [];
+            this.baubles.push(bauble);
+        }
     }
     
     async loadImages() {
@@ -258,6 +323,15 @@ class ChristmasTree {
             const time = Date.now() * 0.001;
             sprite.position.y += Math.sin(time + index) * 0.02;
         });
+        
+        // 装饰球闪烁效果
+        if (this.baubles) {
+            const time = Date.now() * 0.001;
+            this.baubles.forEach((bauble, index) => {
+                bauble.material.emissiveIntensity = 0.2 + Math.abs(Math.sin(time * 2 + index)) * 0.3;
+                bauble.rotation.y += 0.01;
+            });
+        }
         
         this.renderer.render(this.scene, this.camera);
     }
