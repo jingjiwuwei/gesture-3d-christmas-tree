@@ -5,8 +5,8 @@ class ChristmasTree {
         this.particles = [];
         this.imageSprites = [];
         this.imageData = [];
-        this.scale = 1;
-        this.targetScale = 1;
+        this.scale = 1.5;
+        this.targetScale = 1.5;
         
         this.init();
         this.createTree();
@@ -26,7 +26,7 @@ class ChristmasTree {
             0.1,
             2000
         );
-        this.camera.position.set(0, 50, 200);
+        this.camera.position.set(0, 50, 150);
         this.camera.lookAt(0, 0, 0);
         
         // 创建渲染器
@@ -34,7 +34,7 @@ class ChristmasTree {
             antialias: true, 
             alpha: true 
         });
-        this.renderer. setSize(window.innerWidth, window.innerHeight);
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
         this.renderer.setPixelRatio(window.devicePixelRatio);
         this.container.appendChild(this.renderer.domElement);
         
@@ -97,8 +97,8 @@ class ChristmasTree {
         for (let i = 0; i < particleCount; i++) {
             // 圣诞树形状：圆锥体
             const t = i / particleCount;
-            const y = t * 150 - 75; // 高度 -75 到 75
-            const radius = (1 - t) * 60 + 5; // 半径从60到5
+            const y = t * 200 - 100; // 高度 -100 到 100
+            const radius = (1 - t) * 80 + 5; // 半径从80到5
             
             const angle = Math.random() * Math.PI * 2;
             const r = Math.random() * radius;
@@ -176,7 +176,7 @@ class ChristmasTree {
             emissiveIntensity: 1
         });
         this.star = new THREE.Mesh(starGeometry, starMaterial);
-        this.star.position.y = 85;
+        this.star.position.y = 110;
         
         // 添加星星光晕
         const glowGeometry = new THREE.SphereGeometry(8, 16, 16);
@@ -198,7 +198,7 @@ class ChristmasTree {
             shininess:  10
         });
         const trunk = new THREE.Mesh(trunkGeometry, trunkMaterial);
-        trunk.position.y = -85;
+        trunk.position.y = -110;
         this.particleGroup.add(trunk);
     }
     
@@ -208,8 +208,8 @@ class ChristmasTree {
         
         for (let i = 0; i < baubleCount; i++) {
             const t = 0.2 + Math.random() * 0.6; // 分布在树的中间部分
-            const y = t * 150 - 75;
-            const radius = (1 - t) * 60 * 0.7; // 稍微靠近树的边缘
+            const y = t * 200 - 100;
+            const radius = (1 - t) * 80 * 0.7; // 稍微靠近树的边缘
             
             const angle = Math.random() * Math.PI * 2;
             const r = radius * (0.6 + Math.random() * 0.4);
@@ -237,13 +237,40 @@ class ChristmasTree {
     }
     
     async loadImages() {
-        // 示例图片数据（使用占位图）
-        this.imageData = [
-            { url: 'https://picsum.photos/400/400? random=1', position: { x: 0, y: 30, z: 30 } },
-            { url: 'https://picsum.photos/400/400?random=2', position: { x: 25, y: 0, z: 25 } },
-            { url: 'https://picsum.photos/400/400?random=3', position:  { x: -25, y: -30, z: 20 } },
-            { url: 'https://picsum.photos/400/400?random=4', position:  { x: 30, y: 15, z: -20 } }
+        // 尝试加载本地图片，如果不存在则使用占位图
+        // 本地图片应该放在 images/ 目录下，命名为 photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg
+        const localImages = [
+            { url: 'images/photo1.jpg', position: { x: 0, y: 30, z: 30 } },
+            { url: 'images/photo2.jpg', position: { x: 25, y: 0, z: 25 } },
+            { url: 'images/photo3.jpg', position: { x: -25, y: -30, z: 20 } },
+            { url: 'images/photo4.jpg', position: { x: 30, y: 15, z: -20 } }
         ];
+        
+        // 占位图作为备用
+        const placeholderImages = [
+            { url: 'https://picsum.photos/400/400?random=1', position: { x: 0, y: 30, z: 30 } },
+            { url: 'https://picsum.photos/400/400?random=2', position: { x: 25, y: 0, z: 25 } },
+            { url: 'https://picsum.photos/400/400?random=3', position: { x: -25, y: -30, z: 20 } },
+            { url: 'https://picsum.photos/400/400?random=4', position: { x: 30, y: 15, z: -20 } }
+        ];
+        
+        // 检查本地图片是否可用
+        this.imageData = [];
+        for (let i = 0; i < localImages.length; i++) {
+            const localImg = localImages[i];
+            const placeholderImg = placeholderImages[i];
+            
+            try {
+                // 尝试加载本地图片
+                await this.checkImageExists(localImg.url);
+                this.imageData.push(localImg);
+                console.log('使用本地图片:', localImg.url);
+            } catch (error) {
+                // 如果本地图片不存在，使用占位图
+                this.imageData.push(placeholderImg);
+                console.log('本地图片不存在，使用占位图:', placeholderImg.url);
+            }
+        }
         
         // 创建图片精灵
         this.imageData.forEach((img, index) => {
@@ -263,16 +290,26 @@ class ChristmasTree {
         });
     }
     
+    // 检查图片是否存在
+    checkImageExists(url) {
+        return new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(true);
+            img.onerror = () => reject(false);
+            img.src = url;
+        });
+    }
+    
     rotate(deltaX, deltaY) {
         this.particleGroup.rotation.y += deltaX * 0.01;
-        this.particleGroup.rotation. x += deltaY * 0.01;
+        this.particleGroup.rotation.x += deltaY * 0.01;
         
         // 限制 X 轴旋转角度
         this.particleGroup.rotation.x = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, this.particleGroup.rotation.x));
     }
     
     setScale(newScale) {
-        this.targetScale = Math.max(0.3, Math.min(3, newScale));
+        this.targetScale = Math.max(0.5, Math.min(4, newScale));
     }
     
     checkImageClick(x, y) {
@@ -310,7 +347,7 @@ class ChristmasTree {
             const time = Date.now() * 0.005;
             this.star.material.emissiveIntensity = 0.8 + Math.sin(time) * 0.5;
             this.star.rotation.y += 0.02;
-            this.star.position.y = 85 + Math.sin(time * 0.5) * 2;
+            this.star.position.y = 110 + Math.sin(time * 0.5) * 2;
         }
         
         // 粒子闪烁效果

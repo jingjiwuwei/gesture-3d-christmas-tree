@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     
     // 当前缩放值
-    let currentScale = 1;
+    let currentScale = 1.5;
     
     // 绑定手势事件 - 旋转
     gesture.on('onRotate', (deltaX, deltaY) => {
