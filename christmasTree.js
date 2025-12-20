@@ -86,6 +86,7 @@ class ChristmasTree {
             0xFFFFFF,  // 白色
             0xC0C0C0   // 银色
         ];
+        const whiteColorIndex = colors.indexOf(0xFFFFFF);
         
         // 创建粒子材质
         const geometry = new THREE.BufferGeometry();
@@ -128,7 +129,7 @@ class ChristmasTree {
                 if (rand < 0.6) {
                     colorIndex = Math.floor(Math.random() * 3) + 4; // 金色系
                 } else {
-                    colorIndex = 7; // 白色
+                    colorIndex = whiteColorIndex; // 白色
                 }
             }
             
@@ -217,9 +218,10 @@ class ChristmasTree {
             const z = Math.sin(angle) * r;
             
             const baubleGeometry = new THREE.SphereGeometry(2 + Math.random() * 2, 16, 16);
+            const baubleColor = baubleColors[Math.floor(Math.random() * baubleColors.length)];
             const baubleMaterial = new THREE.MeshPhongMaterial({
-                color: baubleColors[Math.floor(Math.random() * baubleColors.length)],
-                emissive: baubleColors[Math.floor(Math.random() * baubleColors.length)],
+                color: baubleColor,
+                emissive: baubleColor,
                 emissiveIntensity: 0.3,
                 shininess: 100,
                 reflectivity: 0.8
@@ -326,7 +328,7 @@ class ChristmasTree {
         if (this.baubles) {
             const time = Date.now() * 0.001;
             this.baubles.forEach((bauble, index) => {
-                bauble.material.emissiveIntensity = 0.2 + Math.sin(time * 2 + index) * 0.3;
+                bauble.material.emissiveIntensity = 0.2 + Math.abs(Math.sin(time * 2 + index)) * 0.3;
                 bauble.rotation.y += 0.01;
             });
         }
