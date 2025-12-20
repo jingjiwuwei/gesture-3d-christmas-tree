@@ -34,7 +34,7 @@ class ChristmasTree {
             antialias: true, 
             alpha: true 
         });
-        this.renderer. setSize(window.innerWidth, window.innerHeight);
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
         this.renderer.setPixelRatio(window.devicePixelRatio);
         this.container.appendChild(this.renderer.domElement);
         
@@ -302,7 +302,7 @@ class ChristmasTree {
     
     rotate(deltaX, deltaY) {
         this.particleGroup.rotation.y += deltaX * 0.01;
-        this.particleGroup.rotation. x += deltaY * 0.01;
+        this.particleGroup.rotation.x += deltaY * 0.01;
         
         // 限制 X 轴旋转角度
         this.particleGroup.rotation.x = Math.max(-Math.PI / 3, Math.min(Math.PI / 3, this.particleGroup.rotation.x));
