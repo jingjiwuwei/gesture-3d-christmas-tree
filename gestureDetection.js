@@ -2,7 +2,7 @@
 class GestureDetection {
     constructor(videoElement, canvasElement) {
         this.video = videoElement;
-        this. canvas = canvasElement;
+        this.canvas = canvasElement;
         this.ctx = this.canvas.getContext('2d');
         
         this.hands = null;
@@ -98,13 +98,13 @@ class GestureDetection {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         
         if (results.multiHandLandmarks && results.multiHandLandmarks. length > 0) {
-            // 计算缩放比例，将视频坐标映射到全屏画布
+            // MediaPipe返回归一化坐标(0-1)，需要转换为画布像素坐标
             const scaleX = this.canvas.width;
             const scaleY = this.canvas.height;
             
             // 绘制手部骨架 - 需要缩放坐标
             for (const landmarks of results.multiHandLandmarks) {
-                // 缩放landmarks坐标到全屏
+                // 将归一化坐标(0-1)缩放到全屏画布像素坐标
                 const scaledLandmarks = landmarks.map(landmark => ({
                     x: landmark.x * scaleX,
                     y: landmark.y * scaleY,
